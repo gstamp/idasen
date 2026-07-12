@@ -1,7 +1,7 @@
 package main
 
 import (
-	"idasen-desk/cmd/cli/commands"
+	"idasen-desk/cmd/idasen-desk/commands"
 	"os"
 
 	log "github.com/sirupsen/logrus"

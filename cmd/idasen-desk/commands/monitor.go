@@ -9,7 +9,7 @@ import (
 	"github.com/urfave/cli/v2"
 )
 
-func Sit(_ *cli.Context, args InputFlags) (err error) {
+func Monitor(_ *cli.Context, args InputFlags) (err error) {
 	configuration, err := config.Load(args.ConfigPath)
 	if err != nil {
 		return err
@@ -23,12 +23,8 @@ func Sit(_ *cli.Context, args InputFlags) (err error) {
 	); err != nil {
 		return fmt.Errorf("failed to create new desk instance, %w", err)
 	}
-
-	sitHeight := configuration.SitHeight
-	if args.StandHeight > 0 {
-		sitHeight = args.SitHeight
-	}
+	defer d.Close()
 
 	log.Printf("connected to %s", d.Name())
-	return d.MoveToTarget(sitHeight)
+	return d.Monitor()
 }

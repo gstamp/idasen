@@ -11,8 +11,8 @@ import (
 var defaultConfig = Configuration{
 	ConnectionAddress: "",
 	LocalName:         "",
-	StandHeight:       1.12,
-	SitHeight:         0.74,
+	StandHeight:       1.0,
+	SitHeight:         0.73,
 }
 
 type Configuration struct {

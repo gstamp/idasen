@@ -24,6 +24,7 @@ func Toggle(_ *cli.Context, args InputFlags) (err error) {
 	); err != nil {
 		return fmt.Errorf("failed to create new desk instance, %w", err)
 	}
+	defer d.Close()
 
 	height, baseHeightErr := d.GetHeight()
 	if baseHeightErr != nil {

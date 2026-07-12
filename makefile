@@ -7,7 +7,7 @@ install-tools: ## Install all cli into bin directory.
 
 .PHONY: build
 build: ## Builds all cli in this repository.
-	go install ./cmd/...
+	go build -o "$(GOBIN)/idasen-desk$$(go env GOEXE)" ./cmd/idasen-desk
 
 .PHONY: clean
 clean: ## Remove build artifacts.

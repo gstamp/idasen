@@ -24,7 +24,7 @@ the build target. Consequently, attempts to build the tool on platforms other th
 
 The default values for the sitting and standing positions, along with the connection address for the desk, are stored
 within a YAML file located on disk at the designated `--config` location. By default, this location is relative to the
-binary execution location (`./.desk.yml`). To simplify configuration setup, you can utilize the `desk configure` command
+binary execution location (`./.desk.yml`). To simplify configuration setup, you can utilize the `idasen-desk configure` command
 to generate an initial configuration file with predefined defaults.
 
 ## Usage
@@ -34,7 +34,7 @@ NAME:
    Idasen CLI - A simple CLI to interface with the Idasen desk
 
 USAGE:
-   desk-cli [global options] command [command options] [arguments...]
+   idasen-desk [global options] command [command options] [arguments...]
 
 COMMANDS:
    configure  configure the device to connect to.

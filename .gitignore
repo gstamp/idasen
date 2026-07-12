@@ -35,3 +35,6 @@ go.work
 temp
 
 bin
+.gocache
+.desk.yml
+build.ps1

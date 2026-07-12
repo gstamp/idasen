@@ -18,35 +18,47 @@ func ConnectToDevice(address bluetooth.Address) (*bluetooth.Device, error) {
 	}
 
 	device, err := adapter.Connect(address, bluetooth.ConnectionParams{
-		ConnectionTimeout: bluetooth.NewDuration(time.Second),
+		ConnectionTimeout: bluetooth.NewDuration(10 * time.Second),
 	})
+	if err != nil {
+		return nil, err
+	}
 
-	return device, err
+	return &device, nil
 }
 
-// UniqueScan starts scanning for devices to connect to and only passes back
-// unique values, stopping the chance of duplicates by address.
+// UniqueScan starts scanning for devices and sends a *Discovery for each
+// peripheral. Follow-up advertisements for the same MAC are sent again when
+// the label would improve (for example when a complete local name appears
+// after the first nameless packet, which is common on BLE).
 //
 // `done` must be closed to stop the scanning.
-func UniqueScan(done chan struct{}) (chan *bluetooth.ScanResult, error) {
+func UniqueScan(done chan struct{}) (chan *Discovery, error) {
 	if enabledErr := adapter.Enable(); enabledErr != nil {
 		return nil, enabledErr
 	}
 
-	output := make(chan *bluetooth.ScanResult)
-	uniqueTracker := map[string]struct{}{}
+	output := make(chan *Discovery)
+	byAddr := map[string]*addrState{}
 
 	// Adapter scan runs in the background and will result in it running
 	// forever if not cancelled. This allows us to set up our own channel flow
 	// and pipe the data back.
 	go func() {
 		_ = adapter.Scan(func(a *bluetooth.Adapter, result bluetooth.ScanResult) {
-			if _, exists := uniqueTracker[result.Address.String()]; exists {
+			key := result.Address.String()
+			st := byAddr[key]
+			if st == nil {
+				st = &addrState{}
+				byAddr[key] = st
+			}
+			st.snapshotFrom(result)
+			if !st.shouldEmit() {
 				return
 			}
-
-			uniqueTracker[result.Address.String()] = struct{}{}
-			output <- &result
+			d := st.discoveryFrom(result)
+			st.markEmitted()
+			output <- d
 		})
 	}()
 
