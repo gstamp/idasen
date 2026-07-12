@@ -1,5 +1,15 @@
 # IDÅSEN Desk - CLI
 
+> [!NOTE]
+> This repository is a fork of the original [stephen-slm/idasen](https://github.com/stephen-slm/idasen) project and contains additional changes maintained by `gstamp`.
+
+### Changes in this fork
+
+- Smoother desk movement using continuously refreshed target-position commands, with improved stopping, timeout handling, and height-read fallbacks to prevent stuttering and overshooting.
+- More reliable Bluetooth connections through longer connection timeouts, focused service discovery, retry handling, and cleaner Windows BLE session shutdown.
+- Improved device discovery and configuration, including device names, signal strength, desk-service detection, and deduplication of Bluetooth advertisements.
+- Renamed the executable and command path from `desk-cli`/`desk` to `idasen-desk`.
+- Updated the default sitting and standing heights and refreshed project dependencies.
 
 ![License][license-badge]
 ![Go][go-version-badge]
